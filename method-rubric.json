@@ -1,0 +1,128 @@
+{
+  "course": "PSYC.314",
+  "title": "Method Details",
+  "totalPoints": 100,
+  "criteria": [
+    {
+      "id": "study_fit",
+      "label": "Study type and method fit",
+      "points": 10,
+      "appliesTo": "both",
+      "description": "Chooses either a rodent or human study and keeps the Method section consistent with that choice.",
+      "checks": [
+        "Clearly identifies whether the study uses rodents or human participants.",
+        "Does not mix animal and human method details unless comparing prior literature outside the Method section.",
+        "Uses the correct approval body for the chosen study type."
+      ],
+      "keywords": ["rodent", "rat", "participants", "human", "subjects", "method"]
+    },
+    {
+      "id": "subjects_rodent",
+      "label": "Rodent subjects",
+      "points": 20,
+      "appliesTo": "rodent",
+      "description": "Reports enough subject detail to make the rodent sample reproducible and ethically grounded.",
+      "checks": [
+        "Number of rats and number of males/females.",
+        "Strain/source such as Long-Evans hooded rats from Harlan Sprague-Dawley.",
+        "Age on arrival, acclimation period, and age/weight at testing.",
+        "Housing details including single/pair housing, cage type, sex separation, colony room light/dark cycle, temperature, and food/water access.",
+        "General timing of training, testing, and other procedures.",
+        "IACUC approval statement."
+      ],
+      "keywords": ["rats", "strain", "long-evans", "harlan", "age", "weight", "acclimation", "housing", "light", "dark", "food", "water", "iacuc"]
+    },
+    {
+      "id": "participants_human",
+      "label": "Human participants",
+      "points": 20,
+      "appliesTo": "human",
+      "description": "Reports enough participant detail to understand sampling, grouping, demographics, incentives, and ethics.",
+      "checks": [
+        "Recruitment source, such as introductory psychology students or a convenience sample.",
+        "Sample size and grouping variables, such as diagnosis/control status and sex/gender identity.",
+        "Demographics and relevant exclusion or control variables.",
+        "Incentive, such as course credit through a department subject pool.",
+        "Individual or group testing rationale when symptoms could be affected by the setting.",
+        "IRB approval statement."
+      ],
+      "keywords": ["participants", "recruitment", "sample", "demographics", "age", "gender", "sex", "ethnicity", "course credit", "diagnosis", "controls", "irb"]
+    },
+    {
+      "id": "apparatus_rodent",
+      "label": "Rodent apparatus",
+      "points": 15,
+      "appliesTo": "rodent",
+      "description": "Describes the real water maze and recording setup in enough metric detail.",
+      "checks": [
+        "Room dimensions and distal cues visible from the maze.",
+        "Water maze dimensions and location in the room.",
+        "Platform size, quadrant/location, and submersion depth.",
+        "Opaque water preparation, drainage/refilling routine, and maze support/plumbing details when relevant.",
+        "Camera, recording, tracking system, computer, and software details."
+      ],
+      "keywords": ["water maze", "dimensions", "metric", "platform", "submerged", "opaque", "tempera", "camera", "hvs", "tracking", "software"]
+    },
+    {
+      "id": "materials_human",
+      "label": "Human materials",
+      "points": 15,
+      "appliesTo": "human",
+      "description": "Describes the virtual task environment and hardware/software setup in concrete terms.",
+      "checks": [
+        "Testing environment and whether testing is individual or grouped.",
+        "NIVN software version or equivalent virtual navigation platform.",
+        "Computer/laptop, display size, keyboard or joystick/controller details.",
+        "Virtual room, cues, hidden and/or visible platform location.",
+        "Materials match the participant population and diagnostic considerations."
+      ],
+      "keywords": ["nivn", "virtual", "navigation", "laptop", "computer", "display", "screen", "keyboard", "joystick", "environment", "platform"]
+    },
+    {
+      "id": "procedure",
+      "label": "Procedure",
+      "points": 25,
+      "appliesTo": "both",
+      "description": "Explains the actual task sequence, training/testing phases, timing, trials, and participant/subject experience.",
+      "checks": [
+        "Handling acclimation for rats or informed-consent/task instructions for humans.",
+        "Place task with hidden platform in one quadrant and platform depth when relevant.",
+        "Start positions, maximum trial duration, platform time, number of trials, and trial/block averaging.",
+        "Probe/transfer/acquisition phases and whether the platform is absent or visible.",
+        "Clear sequence of training, testing, and special procedures.",
+        "Human instructions are adapted to the tested population rather than copied without thought."
+      ],
+      "keywords": ["procedure", "handling", "trial", "trials", "start", "60", "platform", "probe", "transfer", "acquisition", "training", "testing", "instructions"]
+    },
+    {
+      "id": "operational_definitions",
+      "label": "Operational definitions and variables",
+      "points": 15,
+      "appliesTo": "both",
+      "description": "Defines measured outcomes and experimental factors precisely enough to connect the Method to later graphs and claims.",
+      "checks": [
+        "Measured operational definition for the main dependent variable, such as escape latency, thigmotaxis, percent peripheral pool time, or quadrant time.",
+        "Experimental operational definitions for the main factor and secondary factor.",
+        "For clinical groups, identifies how diagnosis is determined, such as DSM-5 diagnosis by a clinician, and compares with age-matched controls.",
+        "For manipulations, gives procedure details such as stressor duration, dose, injection route, vehicle, and body-weight basis when relevant.",
+        "For sex/gender variables, distinguishes breeder-defined biological sex from anonymous demographic gender identity reporting when relevant."
+      ],
+      "keywords": ["operational", "dependent variable", "escape latency", "thigmotaxis", "quadrant", "diagnosis", "dsm", "factor", "dose", "mg/kg", "vehicle", "gender identity"]
+    },
+    {
+      "id": "clarity",
+      "label": "Clarity and scientific style",
+      "points": 15,
+      "appliesTo": "both",
+      "description": "Uses clear, past-tense scientific prose with enough detail for replication and no major contradictions.",
+      "checks": [
+        "Method details are organized under sensible headings.",
+        "Measurements are metric where applicable.",
+        "Writing is concise, specific, and reproducible.",
+        "No contradictions between participants/subjects, apparatus/materials, and procedure.",
+        "Ethics approval language is integrated naturally."
+      ],
+      "keywords": ["method", "subjects", "participants", "apparatus", "materials", "procedure", "cm", "m", "kg", "minutes", "seconds"]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grader</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow" id="appLabel">Methods Checklist</p>
+      <h1>Grader</h1>
+    </div>
+    <div class="status-pill online" id="serverStatus">Checklist ready</div>
+  </header>
+
+  <main class="layout">
+    <section class="workspace" aria-label="Submission workspace">
+      <div class="toolbar">
+        <label class="file-control">
+          <i data-lucide="file-up"></i>
+          <span>Load paper</span>
+          <input id="fileInput" type="file" accept=".txt,.docx,.doc,.rtf,.md,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </label>
+        <button id="sampleButton" type="button" class="secondary">
+          <i data-lucide="sparkles"></i>
+          <span>Try sample</span>
+        </button>
+        <button id="clearButton" type="button" class="secondary">
+          <i data-lucide="eraser"></i>
+          <span>Clear</span>
+        </button>
+      </div>
+
+      <label for="studentText" class="field-label">Student Methods section</label>
+      <textarea id="studentText" spellcheck="true" placeholder="Paste the student's full paper or Methods section here. Include the References list for a full citation audit."></textarea>
+      <div class="meta-row">
+        <span id="wordCount">0 words</span>
+        <span id="fileStatus">No file loaded</span>
+      </div>
+      <section id="formattedPreview" class="document-preview hidden" aria-label="Formatted document preview">
+        <div class="preview-title">
+          <span>Formatted preview</span>
+          <span>from uploaded Word file</span>
+        </div>
+        <div id="formattedPreviewBody" class="preview-body"></div>
+      </section>
+    </section>
+
+    <aside class="settings" aria-label="Checklist settings">
+      <div class="panel">
+        <h2>Configuration</h2>
+        <label class="field-label" for="appLabelInput">Display label</label>
+        <input id="appLabelInput" type="text" placeholder="Methods Checklist">
+
+        <div class="toggle-row">
+          <input id="largeTextToggle" type="checkbox">
+          <label for="largeTextToggle">Large text</label>
+        </div>
+        <div class="toggle-row">
+          <input id="highContrastToggle" type="checkbox">
+          <label for="highContrastToggle">High contrast</label>
+        </div>
+        <label class="field-label" for="studyType">Study type</label>
+        <select id="studyType">
+          <option value="auto">Auto-detect</option>
+          <option value="human">Human participants</option>
+          <option value="rodent">Rodent subjects</option>
+        </select>
+
+        <label class="field-label" for="strictness">Strictness</label>
+        <input id="strictness" type="range" min="1" max="5" value="3">
+        <div class="scale-row">
+          <span>Gentle</span>
+          <span>Strict</span>
+        </div>
+
+        <div class="button-stack">
+          <button id="checklistButton" type="button" class="primary">
+            <i data-lucide="list-checks"></i>
+            <span>Run Checklist</span>
+          </button>
+          <button id="citationButton" type="button" class="secondary">
+            <i data-lucide="link-2"></i>
+            <span>Citation Audit</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel rubric-panel">
+        <h2>Rubric</h2>
+        <div class="rubric-controls">
+          <label class="file-control">
+            <i data-lucide="file-up"></i>
+            <span>Upload rubric (.docx)</span>
+            <input id="rubricInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          </label>
+          <button id="resetRubricButton" type="button" class="secondary">Use default rubric</button>
+          <span id="rubricStatus" class="small-note">Using default rubric.</span>
+          <span class="small-note">Format: each criterion as “Title (10 pts)” with optional lines “Applies to: human/rodent/both” and “Keywords: term1, term2”.</span>
+        </div>
+        <div id="rubricPreview" class="rubric-preview" aria-live="polite">
+          <div class="rubric-preview-head">
+            <strong>Rubric check</strong>
+            <span id="rubricSummary" class="small-note"></span>
+          </div>
+          <ul id="rubricIssues" class="rubric-issues"></ul>
+        </div>
+        <div id="rubricList"></div>
+      </div>
+    </aside>
+
+    <section class="results" aria-live="polite" aria-label="Checklist results">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Current Check</p>
+          <h2 id="scoreLine">No checks yet</h2>
+        </div>
+        <div class="actions">
+          <button id="exportButton" type="button" class="icon-button" title="Export plain-text report">
+            <i data-lucide="file-text"></i>
+          </button>
+          <button id="copyButton" type="button" class="icon-button" title="Copy feedback">
+            <i data-lucide="copy"></i>
+          </button>
+          <button id="printButton" type="button" class="icon-button" title="Print results">
+            <i data-lucide="printer"></i>
+          </button>
+        </div>
+      </div>
+      <nav class="result-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="rubric" role="tab" aria-selected="true">Rubric</button>
+        <button class="tab-btn" data-tab="variables" role="tab" aria-selected="false">Variables</button>
+        <button class="tab-btn" data-tab="citations" role="tab" aria-selected="false">Citations</button>
+        <button class="tab-btn" data-tab="report" role="tab" aria-selected="false">Report</button>
+      </nav>
+      <div id="resultBody" class="tab-panel active" data-panel="rubric">
+        <p class="tab-empty">Load or paste a Methods section, then run the checklist.</p>
+      </div>
+      <div id="variablesBody" class="tab-panel" data-panel="variables">
+        <p class="tab-empty">Run the checklist or citation audit to extract variables.</p>
+      </div>
+      <div id="citationBody" class="tab-panel" data-panel="citations">
+        <p class="tab-empty">Run the citation audit to check reference consistency.</p>
+      </div>
+      <div id="reportBody" class="tab-panel" data-panel="report">
+        <p class="tab-empty">Run the checklist to generate the instructor report.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
